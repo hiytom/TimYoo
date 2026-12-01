@@ -1,7 +1,7 @@
 {
   "name": "timyoo-astro-website",
   "private": true,
-  "version": "2.9",
+  "version": "2.10",
   "type": "module",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1 --port 5173",
@@ -10,9 +10,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "analytics:report": "node scripts/ga4-report.mjs"
   },
-  "dependencies": {
-    "jose": "^6.2.19"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/node": "^24.0.14",
     "astro": "^7.0.3",

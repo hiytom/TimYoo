@@ -64,6 +64,4 @@ src/
 
 ## More Information
 
-For the private GA4 dashboard, see the [Cloudflare setup guide](./DASHBOARD.md).
-
 For more detailed project structure, tech stack, configuration instructions and development guide, please refer to the [YOUWARE.md](./YOUWARE.md) file.

@@ -48,6 +48,9 @@ GOOGLE_APPLICATION_CREDENTIALS="/Users/liuamao/Downloads/seedbysea-44bb627bcc0d.
 
 - 仅 `timyooapparel.com`、`www.timyooapparel.com` 加载统计；localhost、局域网预览、Pages 预览域名不加载统计。
 - 现有所有 `mailto:` 入口沿用 `email_click`，不需要重新创建事件。
+- 产品区导航、案例、关于我们和工厂介绍的点击分别记录为 `products_nav_click`、`case_studies_click`、`about_nav_click`、`factory_click`。
+- 厨师服、围裙和休闲服的入口点击分别记录为 `chef_wear_click`、`aprons_click`、`casuals_click`。不同位置指向同一目标时，归到同一个事件。
+- LinkedIn 继续沿用 GA4 的出站 `click` 事件（链接网域为 `linkedin.com`），不另发事件。
 - 不再通过 Zaraz 分流邮箱点击，避免同一次访问与点击归到不同客户端/会话。
 - 不要再启用一份向同一 GA4 媒体资源上报的 Zaraz / GTM / gtag，否则可能重复计数。
 - 保留 GA4 正常来源归因，不添加访客指纹、IP 识别或额外跨站追踪。

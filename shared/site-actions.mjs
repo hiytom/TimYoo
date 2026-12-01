@@ -8,8 +8,6 @@ const actions = new Map([
   ['/products/casuals/', 'casuals_click'],
 ]);
 
-export const siteClickEvents = [...actions.values()];
-
 export function siteActionForHref(href) {
   if (typeof href !== 'string') return undefined;
   const path = href.startsWith('#') ? '/' + href : href;
