@@ -195,6 +195,13 @@ https://www.googleapis.com/auth/analytics.readonly
 
 ## 结果解读
 
+### 排除自己的访问
+
+- 发布后，在每个常用浏览器（电脑、手机分别设置）打开一次 `https://www.timyooapparel.com/analytics-opt-out/`。看到 “This browser is excluded” 即已保存；该设置页本身不加载 GA4。之后访问官网、点击邮箱均不进入 GA4。不影响 Cloudflare 的服务器请求统计，不会删除历史记录。
+- 标记是官网自己的 Cookie，主域名和 www 共用，不依赖 IP。有效期一年；清除 Cookie、换浏览器配置或新开无痕会话后须重设。要恢复统计，在同一页选择 “Remove exclusion” 后返回官网。
+
+### GA4 指标
+
 - “最近 7 天”默认使用 `7daysAgo` 到 `yesterday`；含今天使用 `6daysAgo` 到 `today`，不要把 8 个日期误当作 7 天。数据按 GA4 属性时区返回；本项目时区为 `Asia/Shanghai`。
 - GA4 数据可能存在处理延迟，刚发生的访问或点击不一定立即出现。
 - `(direct) / (none)` 表示 GA4 没有识别到来源，不一定代表用户手动输入 URL，也可能来自书签、未传递来源信息的链接等。

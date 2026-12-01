@@ -1,0 +1,43 @@
+---
+import '../index.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Browser analytics settings | TIMYOO Apparel</title>
+  </head>
+  <body>
+    <main class="mx-auto max-w-xl px-6 py-16 text-gray-900">
+      <h1 class="text-2xl font-semibold">Browser analytics settings</h1>
+      <p class="mt-4" id="status" role="status"></p>
+      <noscript>This page does not load analytics. Enable JavaScript to save the exclusion for the rest of the site.</noscript>
+      <button hidden type="button" class="mt-6 rounded border border-gray-500 px-4 py-2" id="change"></button>
+      <a href="/" class="mt-8 block underline">Return to TIMYOO Apparel</a>
+    </main>
+    <script>
+      import { savePreference } from '../utils/analytics';
+
+      const status = document.querySelector<HTMLElement>('#status')!;
+      const change = document.querySelector<HTMLButtonElement>('#change')!;
+      let excluded = false;
+      function update(exclude: boolean) {
+        if (!savePreference(exclude ? 'excluded' : 'unset')) {
+          status.textContent = 'The setting could not be saved. Allow first-party cookies and try again.';
+        } else {
+          excluded = exclude;
+          status.textContent = excluded
+            ? 'This browser is excluded from Google Analytics on this site.'
+            : 'Exclusion removed. Google Analytics resumes on your next site visit.';
+        }
+        change.hidden = false;
+        change.textContent = excluded ? 'Remove exclusion' : 'Exclude this browser';
+      }
+      update(true);
+      change.addEventListener('click', () => update(!excluded));
+    </script>
+  </body>
+</html>

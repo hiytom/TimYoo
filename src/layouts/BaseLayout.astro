@@ -184,7 +184,17 @@ const footerLinks = footer.quickLinks.map((link) => ({
     </button>
 
     <script>
-      import { trackEmailClick } from '../utils/analytics';
+      import { trackEmailClick, trackSiteLink } from '../utils/analytics';
+
+      const trackLink = (event: MouseEvent) => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest('a[href]');
+        if (link) trackSiteLink(link.getAttribute('href'));
+      };
+      document.addEventListener('click', trackLink, { capture: true, passive: true });
+      document.addEventListener('auxclick', event => {
+        if (event.button === 1) trackLink(event);
+      }, { passive: true });
 
       const navbar = document.getElementById('site-navbar');
       const mobileToggle = document.getElementById('navbar-mobile-toggle');
